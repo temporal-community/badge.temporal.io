@@ -35,7 +35,11 @@ echo "  ════════════════════════
 VENV_PYTHON="$SCRIPT_DIR/.venv/bin/python"
 if [[ -x "$VENV_PYTHON" ]]; then
     PY_VERSION="$("$VENV_PYTHON" -c 'import sys; print(".".join(map(str, sys.version_info[:3])))' 2>/dev/null)"
-    ok "Ignition virtualenv Python $PY_VERSION"
+    if [[ "$PY_VERSION" =~ ^3\.(1[0-4])\. ]]; then
+        ok "Ignition virtualenv Python $PY_VERSION"
+    else
+        bad "Ignition virtualenv uses Python $PY_VERSION; 3.10–3.14 is required. Run: cd ignition && ./setup.sh"
+    fi
 else
     bad "Ignition virtualenv is missing. Run: cd ignition && ./setup.sh"
 fi
@@ -43,7 +47,7 @@ fi
 if [[ -x "$VENV_PYTHON" ]]; then
 "$VENV_PYTHON" - <<'PY'
 import importlib.util
-mods = ["temporalio", "rich", "serial", "certifi"]
+mods = ["temporalio", "rich", "serial", "certifi", "esptool"]
 missing = [m for m in mods if importlib.util.find_spec(m) is None]
 raise SystemExit(1 if missing else 0)
 PY
@@ -72,6 +76,12 @@ fi
 PIO_BIN="${HOME}/.platformio/penv/bin/pio"
 if [[ -x "$PIO_BIN" ]] && "$PIO_BIN" --version >/dev/null 2>&1; then
     ok "PlatformIO available at $PIO_BIN"
+    PIO_PY_VERSION="$("${HOME}/.platformio/penv/bin/python" -c 'import sys; print(".".join(map(str, sys.version_info[:3])))' 2>/dev/null)"
+    if [[ "$PIO_PY_VERSION" =~ ^3\.(1[0-4])\. ]]; then
+        ok "PlatformIO Python $PIO_PY_VERSION"
+    else
+        bad "PlatformIO uses Python $PIO_PY_VERSION; the ESP32 platform needs 3.10–3.14. Run: cd ignition && ./setup.sh"
+    fi
 elif command -v pio >/dev/null 2>&1 && pio --version >/dev/null 2>&1; then
     ok "PlatformIO available on PATH"
 else

@@ -32,6 +32,13 @@ Run once to install PlatformIO, Temporal CLI, and Python dependencies:
 
 Ignition currently builds and flashes the `replay2026` firmware environment only.
 
+Setup needs Python 3.10–3.14. The pinned ESP32 platform in
+`firmware/platformio.ini` does not run on Python 3.15 or newer. `setup.sh`
+picks the newest supported `python3.x` on your `PATH`. If PlatformIO's
+environment (`~/.platformio/penv`) or `ignition/.venv` was created with an
+unsupported Python, `setup.sh` rebuilds it. On macOS you can install a supported
+Python with `brew install python@3.14`.
+
 `setup.sh` creates `ignition/.venv` and installs `certifi` so Python HTTPS
 requests use a bundled CA bundle when fetching MicroPython sources from GitHub.
 If setup fails with certificate or Python import errors, re-run `./setup.sh` and

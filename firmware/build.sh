@@ -156,9 +156,8 @@ SECONDS=0
                 echo; echo "  ${RED}✗${NC}  $line" ;;
         esac
     done
+BUILD_EXIT=${PIPESTATUS[0]}  # capture before any other command resets it
 echo
-
-BUILD_EXIT=${PIPESTATUS[0]}
 DURATION=$SECONDS
 
 
