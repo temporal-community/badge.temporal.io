@@ -77,7 +77,7 @@ fi
 # Virtualenv
 step "Virtualenv"
 VENV_DIR="$SCRIPT_DIR/.venv"
-if [[ -d "$VENV_DIR" ]] && "$VENV_DIR/bin/python" -c "import temporalio, rich, serial, certifi" &>/dev/null; then
+if [[ -d "$VENV_DIR" ]] && "$VENV_DIR/bin/python" -c "import temporalio, rich, serial, certifi, esptool" &>/dev/null; then
     skip "Virtualenv already set up at ignition/.venv"
 else
     if [[ ! -d "$VENV_DIR" ]]; then
@@ -87,7 +87,7 @@ else
     echo "  Installing dependencies into virtualenv..."
     "$VENV_DIR/bin/python" -m pip install -q --upgrade pip setuptools wheel
     "$VENV_DIR/bin/python" -m pip install -q -r "$SCRIPT_DIR/flash_worker/requirements.txt"
-    ok "Virtualenv ready at ignition/.venv  (temporalio, rich, pyserial, certifi)"
+    ok "Virtualenv ready at ignition/.venv  (temporalio, rich, pyserial, certifi, esptool)"
 fi
 
 CERT_FILE="$("$VENV_DIR/bin/python" -c "import certifi; print(certifi.where())")"

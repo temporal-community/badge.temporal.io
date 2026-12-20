@@ -43,7 +43,7 @@ fi
 if [[ -x "$VENV_PYTHON" ]]; then
 "$VENV_PYTHON" - <<'PY'
 import importlib.util
-mods = ["temporalio", "rich", "serial", "certifi"]
+mods = ["temporalio", "rich", "serial", "certifi", "esptool"]
 missing = [m for m in mods if importlib.util.find_spec(m) is None]
 raise SystemExit(1 if missing else 0)
 PY

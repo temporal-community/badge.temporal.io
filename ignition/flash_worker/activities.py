@@ -11,6 +11,7 @@ import json
 import os
 import re
 import shutil
+import sys
 import textwrap
 import time
 from datetime import datetime, timezone
@@ -73,6 +74,15 @@ def _resolve_pio() -> str:
 
 
 def _resolve_python() -> Path:
+    """Python interpreter used to run ``-m esptool``.
+
+    Prefer the worker's own interpreter (ignition/.venv), where setup.sh
+    installs esptool from requirements.txt. PlatformIO's penv does not ship
+    esptool as an importable module, so it is only a fallback.
+    """
+    import importlib.util
+    if importlib.util.find_spec("esptool") is not None:
+        return Path(sys.executable)
     penv_py = Path.home() / ".platformio" / "penv" / "bin" / "python"
     if penv_py.exists():
         return penv_py
